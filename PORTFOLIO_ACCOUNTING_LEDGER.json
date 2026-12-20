@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0.0",
   "title": "Prometheus Dynamics Quantum Execution Portfolio - Authoritative Cross-Repository Accounting & Job-ID Deduplication Ledger",
-  "scope_note": "Single authoritative accounting source across all 19 quantum repositories under PrometheusDynamicsCanada (excluding standalone Linux XDP security repository argus-server-protection, fusion repository Hyperion-fusion-telemetry, classical NVIDIA H100 GPU runs, simulations, unrecovered queue dispatches, and setup smoke tests). Every hardware Job ID / AWS Braket Task ARN is counted exactly once (1,760 unique records = 1,748 completed benchmark jobs/tasks + 12 auxiliary records).",
+  "scope_note": "Single authoritative accounting source across all 22 quantum repositories under PrometheusDynamicsCanada (excluding standalone Linux XDP security repository argus-server-protection, fusion repository Hyperion-fusion-telemetry, classical NVIDIA H100 GPU runs, simulations, unrecovered queue dispatches, and setup smoke tests). Every hardware Job ID / AWS Braket Task ARN is counted exactly once (1,774 unique records = 1,762 completed benchmark jobs/tasks + 12 auxiliary records).",
   "portfolio_totals": {
-    "quantum_repositories_total": 20,
-    "unique_provider_records": 1762,
-    "completed_benchmark_jobs_or_tasks": 1750,
+    "quantum_repositories_total": 22,
+    "unique_provider_records": 1774,
+    "completed_benchmark_jobs_or_tasks": 1762,
     "auxiliary_warmup_or_troubleshooting_records": 12,
     "ibm_quantum_records": {
-      "total": 1140,
-      "benchmark_jobs": 1137,
+      "total": 1143,
+      "benchmark_jobs": 1140,
       "auxiliary_records": 3
     },
     "aws_braket_programset_tasks": {
-      "total": 50,
-      "benchmark_tasks": 50,
+      "total": 59,
+      "benchmark_tasks": 59,
       "auxiliary_records": 0,
-      "superconducting_programset_tasks": 38,
+      "superconducting_programset_tasks": 47,
       "neutral_atom_ahs_tasks": 12
     },
     "iqm_resonance_records": {
@@ -24,8 +24,8 @@
       "benchmark_jobs": 563,
       "auxiliary_records": 9
     },
-    "physical_circuits_or_pubs": 18730,
-    "physical_measurement_shots": 31712056
+    "physical_circuits_or_pubs": 19164,
+    "physical_measurement_shots": 32040760
   },
   "matched_107_job_ibm_compiler_corpus_summary": {
     "source_repository": "prometheus-quantum-and-gpu-benchmarks",
@@ -3098,6 +3098,42 @@
       "unique_provider_ids": [
         "arn:aws:braket:us-west-1:893688540163:quantum-task/ef526caa-8a7a-45ac-af78-df1c4ae13483",
         "arn:aws:braket:us-west-1:893688540163:quantum-task/0251a554-0eb1-4d9f-8c70-9db0a281b41f"
+      ]
+    },
+    {
+      "repository": "prometheus-rigetti-quantum-chemistry",
+      "role": "Buffered Full-Lattice Spatial Multiplexing (d_G >= 3, 0 SWAP Overhead) & Expectation-Regime STO-3G Molecular Chemistry Spend and Accuracy Validation Across H2, LiH, and Linear H4 on Live 108Q AWS Braket Rigetti Cepheus-1",
+      "verification_tier": "All 9 raw per-shot chronological bitstring & histogram archives (data/streams/*.json.gz, 9 AWS Braket ProgramSet tasks, 326 verbatim executables, 119,808 physical shots, 53.6184 USD settled promotional credits, 0.00 USD cash), all 33 unrouted logical OpenQASM 2.0 QWC circuits and 5 exact STO-3G Hamiltonians, 20 dual-wave molecule-arm evaluations (-58.18% steady-state packed spend and -33.87% to -38.84% lower mean energy error), and standalone pure-numpy statevector & unpacking verifier (~0.23s runtime)",
+      "incremental_provider_records": 9,
+      "incremental_benchmark_jobs": 9,
+      "incremental_auxiliary_records": 0,
+      "incremental_physical_pubs": 326,
+      "incremental_physical_shots": 119808,
+      "unique_provider_ids": [
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/4d4e3849-982b-482a-9899-f693f487f8f7",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/5f47d721-1380-4c4e-b5ef-64576f59fb72",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/76f9dbf9-3b22-47e4-9c56-551659e79af2",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/3a526c38-76a3-4cce-be34-213334c8696e",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/2b932f8e-d914-4553-ba7c-ef1825651763",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/5b257377-f5bc-4e43-8c38-64454ec3744e",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/594ac883-5ddf-43e5-b247-c7fd24cfded0",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/79e70f1c-b237-4233-9eb1-fedbc8324fbc",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/9ab0b6ca-ad3e-46aa-84dd-3710c1393d3f"
+      ]
+    },
+    {
+      "repository": "prometheus-ibm-multibasis-factorial",
+      "role": "Multi-Basis Non-Commuting Pauli Entanglement-Witness, 2x4 Factorial Placement-vs-Synthesis Isolation & 3-Way 28Q Buffered Spatial Multiplexing Validation on Live 156Q IBM Heron r2 (ibm_kingston)",
+      "verification_tier": "All 3 raw per-shot chronological bitstring & histogram archives (data/streams/*.json.gz, 3 IBM SamplerV2 jobs, 108 native Heron ISA PUBs, 208,896 physical shots, 1.047194 settled Resource Units), 3 unmodified logical OpenQASM 2.0 circuits across K=4 non-commuting Pauli bases (12 exact statevectors), 100 pre-execution SHA-256 ISA commitments, 27 block-workload-compiler evaluations (3/3 Block A correlator wins, -22.4% to -35.6% Block B Petersen 10-stabilizer witness error, -66.7% Block C 3-way shots), and standalone pure-numpy verifier (~0.25s runtime)",
+      "incremental_provider_records": 3,
+      "incremental_benchmark_jobs": 3,
+      "incremental_auxiliary_records": 0,
+      "incremental_physical_pubs": 108,
+      "incremental_physical_shots": 208896,
+      "unique_provider_ids": [
+        "dcju5gm3bgfs73dpl3c0",
+        "dcju6bpkg2os73elj9d0",
+        "dcju6ohkg2os73elj9v0"
       ]
     }
   ]
