@@ -32,7 +32,7 @@ def main() -> None:
 
     totals = ledger["portfolio_totals"]
     repos = ledger["constituent_repositories"]
-    assert len(repos) == totals["quantum_repositories_total"] == 19
+    assert len(repos) == totals["quantum_repositories_total"] == 20
 
     rec_sum = sum(int(r["incremental_provider_records"]) for r in repos)
     bench_sum = sum(int(r["incremental_benchmark_jobs"]) for r in repos)
@@ -40,23 +40,23 @@ def main() -> None:
     pub_sum = sum(int(r["incremental_physical_pubs"]) for r in repos)
     shot_sum = sum(int(r["incremental_physical_shots"]) for r in repos)
 
-    assert rec_sum == totals["unique_provider_records"] == 1760
-    assert bench_sum == totals["completed_benchmark_jobs_or_tasks"] == 1748
+    assert rec_sum == totals["unique_provider_records"] == 1762
+    assert bench_sum == totals["completed_benchmark_jobs_or_tasks"] == 1750
     assert aux_sum == totals["auxiliary_warmup_or_troubleshooting_records"] == 12
     assert bench_sum + aux_sum == rec_sum
-    assert pub_sum == totals["physical_circuits_or_pubs"] == 18648
-    assert shot_sum == totals["physical_measurement_shots"] == 31670072
+    assert pub_sum == totals["physical_circuits_or_pubs"] == 18730
+    assert shot_sum == totals["physical_measurement_shots"] == 31712056
 
     # Provider-family breakdown
     p_ibm = totals["ibm_quantum_records"]
     p_aws = totals["aws_braket_programset_tasks"]
     p_iqm = totals["iqm_resonance_records"]
     assert p_ibm["total"] == 1140 and p_ibm["benchmark_jobs"] == 1137 and p_ibm["auxiliary_records"] == 3
-    assert p_aws["total"] == 48 and p_aws["benchmark_tasks"] == 48 and p_aws["auxiliary_records"] == 0
-    assert p_aws["superconducting_programset_tasks"] + p_aws["neutral_atom_ahs_tasks"] == 48
+    assert p_aws["total"] == 50 and p_aws["benchmark_tasks"] == 50 and p_aws["auxiliary_records"] == 0
+    assert p_aws["superconducting_programset_tasks"] + p_aws["neutral_atom_ahs_tasks"] == 50
     assert p_iqm["total"] == 572 and p_iqm["benchmark_jobs"] == 563 and p_iqm["auxiliary_records"] == 9
-    assert p_ibm["total"] + p_aws["total"] + p_iqm["total"] == 1760
-    assert p_ibm["benchmark_jobs"] + p_aws["benchmark_tasks"] + p_iqm["benchmark_jobs"] == 1748
+    assert p_ibm["total"] + p_aws["total"] + p_iqm["total"] == 1762
+    assert p_ibm["benchmark_jobs"] + p_aws["benchmark_tasks"] + p_iqm["benchmark_jobs"] == 1750
     assert p_ibm["auxiliary_records"] + p_aws["auxiliary_records"] + p_iqm["auxiliary_records"] == 12
 
     # Strict cross-repository deduplication check across all 642 IDs
@@ -71,7 +71,7 @@ def main() -> None:
         by_repo[r["repository"]] = set(uids)
         all_ids.extend(uids)
 
-    assert len(all_ids) == 1760 and len(set(all_ids)) == 1760, (
+    assert len(all_ids) == 1762 and len(set(all_ids)) == 1762, (
         f"Cross-repository duplicate Job ID detected: {len(all_ids)} total vs {len(set(all_ids))} unique"
     )
 
@@ -266,11 +266,22 @@ def main() -> None:
         assert {r["hardware_job_id"] for r in wcal_rows} == by_repo["prometheus-iqm-workload-calibration"]
         verified_iqm_wcal_sibling = True
 
+    sibling_rig_wcal = root.parent / "prometheus-rigetti-workload-calibration" / "data" / "ALL_2_RIGETTI_WORKLOAD_CALIBRATION_TASKS_LEDGER.csv"
+    verified_rig_wcal_sibling = False
+    if sibling_rig_wcal.is_file():
+        rwcal_rows = list(csv.DictReader(sibling_rig_wcal.open("r", encoding="utf-8")))
+        assert len(rwcal_rows) == 2
+        assert sum(int(r["physical_executables"]) for r in rwcal_rows) == 82
+        assert sum(int(r["physical_shots"]) for r in rwcal_rows) == 41984
+        assert abs(sum(float(r["settled_usd"]) for r in rwcal_rows) - 18.4432) < 1e-5
+        assert {r["hardware_task_arn"] for r in rwcal_rows} == by_repo["prometheus-rigetti-workload-calibration"]
+        verified_rig_wcal_sibling = True
+
     print("=" * 92)
     print("PORTFOLIO ACCOUNTING & CROSS-REPOSITORY JOB-ID DEDUPLICATION AUDIT")
     print("=" * 92)
     print(f"  [PASS] Quantum Repositories Indexed      : {len(repos)}")
-    print(f"  [PASS] Unique Provider Records Verified  : {len(set(all_ids))} / 1,760 (0 duplicates; {bench_sum} bench + {aux_sum} aux)")
+    print(f"  [PASS] Unique Provider Records Verified  : {len(set(all_ids))} / 1,762 (0 duplicates; {bench_sum} bench + {aux_sum} aux)")
     print(f"  [PASS] Physical Circuits / PUBs Verified : {pub_sum:,d}")
     print(f"  [PASS] Physical Shots Verified           : {shot_sum:,d}")
     raw_tag = " + raw sibling JSON recomputed" if recomputed_from_raw else ""
@@ -293,6 +304,8 @@ def main() -> None:
         print("  [PASS] IBM Coherence Validation Check    : 51 / 51 Heron Job IDs, 123 PUBs, 153,600 shots, 2.134079 RU")
     if verified_iqm_wcal_sibling:
         print("  [PASS] IQM Workload Calibration Check    : 20 / 20 IQM UUIDs, 80 PUBs, 41,984 shots, 19.25 credits")
+    if verified_rig_wcal_sibling:
+        print("  [PASS] Rigetti Workload Calibration Check: 2 / 2 Braket Task ARNs, 82 execs, 41,984 shots, 18.4432 USD")
 
     manifest_path = root / "REPO_SHA256_MANIFEST.json"
     if manifest_path.exists():

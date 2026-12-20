@@ -3,9 +3,9 @@
   "title": "Prometheus Dynamics Quantum Execution Portfolio - Authoritative Cross-Repository Accounting & Job-ID Deduplication Ledger",
   "scope_note": "Single authoritative accounting source across all 19 quantum repositories under PrometheusDynamicsCanada (excluding standalone Linux XDP security repository argus-server-protection, fusion repository Hyperion-fusion-telemetry, classical NVIDIA H100 GPU runs, simulations, unrecovered queue dispatches, and setup smoke tests). Every hardware Job ID / AWS Braket Task ARN is counted exactly once (1,760 unique records = 1,748 completed benchmark jobs/tasks + 12 auxiliary records).",
   "portfolio_totals": {
-    "quantum_repositories_total": 19,
-    "unique_provider_records": 1760,
-    "completed_benchmark_jobs_or_tasks": 1748,
+    "quantum_repositories_total": 20,
+    "unique_provider_records": 1762,
+    "completed_benchmark_jobs_or_tasks": 1750,
     "auxiliary_warmup_or_troubleshooting_records": 12,
     "ibm_quantum_records": {
       "total": 1140,
@@ -13,10 +13,10 @@
       "auxiliary_records": 3
     },
     "aws_braket_programset_tasks": {
-      "total": 48,
-      "benchmark_tasks": 48,
+      "total": 50,
+      "benchmark_tasks": 50,
       "auxiliary_records": 0,
-      "superconducting_programset_tasks": 36,
+      "superconducting_programset_tasks": 38,
       "neutral_atom_ahs_tasks": 12
     },
     "iqm_resonance_records": {
@@ -24,8 +24,8 @@
       "benchmark_jobs": 563,
       "auxiliary_records": 9
     },
-    "physical_circuits_or_pubs": 18648,
-    "physical_measurement_shots": 31670072
+    "physical_circuits_or_pubs": 18730,
+    "physical_measurement_shots": 31712056
   },
   "matched_107_job_ibm_compiler_corpus_summary": {
     "source_repository": "prometheus-quantum-and-gpu-benchmarks",
@@ -3084,6 +3084,20 @@
         "01a270b1-15f3-723d-be3f-4aa726631fbe",
         "01a270b3-810d-724a-9db9-f8f9f7613c7d",
         "01a270b3-c76a-77fd-931e-93145264c8ba"
+      ]
+    },
+    {
+      "repository": "prometheus-rigetti-workload-calibration",
+      "role": "Matched-CZ Workload-Regime Execution & Zero-Extra-Task Post-Measurement Readout Calibration Validation Across 10Q, 12Q, and 16Q Multi-Chiplet Workloads on Live 108Q AWS Braket Rigetti Cepheus-1",
+      "verification_tier": "Both raw per-shot chronological bitstring & histogram archives (data/streams/*.json.gz, 2 AWS Braket ProgramSet tasks, 82 verbatim executables, 41,984 physical shots, 18.4432 USD settled promotional credits, 0.00 USD cash), unrouted logical OpenQASM 2.0 circuits (10Q, 12Q, 16Q), 30 evaluated cell-arms with 100% matched CZ gate counts (46.0 CZ on 10Q, 53.0 CZ on 12Q, 60.0 CZ on 16Q), 12/12 paired calibrated-vs-raw wins, and standalone pure-numpy 65,536-amplitude statevector & raw-shot replay verifier (~0.23s runtime)",
+      "incremental_provider_records": 2,
+      "incremental_benchmark_jobs": 2,
+      "incremental_auxiliary_records": 0,
+      "incremental_physical_pubs": 82,
+      "incremental_physical_shots": 41984,
+      "unique_provider_ids": [
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/ef526caa-8a7a-45ac-af78-df1c4ae13483",
+        "arn:aws:braket:us-west-1:893688540163:quantum-task/0251a554-0eb1-4d9f-8c70-9db0a281b41f"
       ]
     }
   ]
